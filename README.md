@@ -5,10 +5,10 @@ A Java 25 Spring Boot API gateway built with Spring Cloud Gateway Server WebMVC.
 ## Tech Stack
 
 - **Runtime:** Java 25 (Eclipse Temurin)
-- **Framework:** Spring Boot 3.5.10, Spring Cloud 2025.0.0
+- **Framework:** Spring Boot 4.2.1, Spring Cloud 2026.0.1
 - **Gateway:** Spring Cloud Gateway Server WebMVC
-- **Monitoring & Caching:** Spring Boot Actuator (`health`, `info`), Caffeine 3.2.3
-- **Build Tool:** Gradle Wrapper 9.3.0
+- **Monitoring & Caching:** Spring Boot Actuator (`health`, `info`), Caffeine 3.3.1
+- **Build Tool:** Gradle Wrapper 9.9.4
 - **Containerization:** Docker & Docker Compose (`eclipse-temurin:25-jdk-alpine`)
 - **CI/CD:** GitHub Actions, Dependabot, Docker Hub, SonarQube Cloud
 

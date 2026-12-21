@@ -6,11 +6,11 @@ Operational instructions for AI coding agents working in `api-gateway`.
 
 - **Language / Runtime:** Java 25 (Eclipse Temurin toolchain in `build.gradle`)
 - **Framework:** Spring Boot 4.2.1, Spring Cloud 2026.0.1 (`spring-cloud-starter-gateway-server-webmvc`)
-- **Other Libraries:** `spring-boot-starter-actuator`, `com.github.ben-manes.caffeine:caffeine:3.2.3`
-- **Build Wrapper:** Gradle 9.3.0
+- **Other Libraries:** `spring-boot-starter-actuator`, `com.github.ben-manes.caffeine:caffeine:3.3.1`
+- **Build Wrapper:** Gradle 9.9.4
   - Linux/macOS: `./gradlew build --no-daemon`
   - Windows: `.\gradlew.bat build --no-daemon`
-- **Static Analysis:** Error Prone (`5.2.0` plugin, `error_prone_core:2.53.0`) + NullAway (`0.14.4`, `JSpecifyMode=true`) enforced as `ERROR` on main sources (`com.elleined.api_gateway`), disabled on tests; code quality is also tracked via SonarQube Cloud (`Elleined_api-gateway`).
+- **Static Analysis:** Error Prone (`5.2.0` plugin, `error_prone_core:2.54.0`) + NullAway (`0.14.4`, `JSpecifyMode=true`) enforced as `ERROR` on main sources (`com.elleined.api_gateway`), disabled on tests; code quality is also tracked via SonarQube Cloud (`Elleined_api-gateway`).
 
 ## Architecture & Conventions
 
