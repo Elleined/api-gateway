@@ -75,15 +75,15 @@ api-gateway/
 
 The application provides zero-config defaults in `src/main/resources/application.properties` so it runs cleanly on port `8090` straight from your IDE.
 
-1. **Copy the development environment template:**
+1. **Copy the development environment template** (from inside `deployment/dev/`):
 
    - **macOS / Linux:**
      ```bash
-     cp deployment/dev/.env.example deployment/dev/.env
+     cp .env.example .env
      ```
    - **Windows (PowerShell):**
      ```powershell
-     Copy-Item deployment/dev/.env.example deployment/dev/.env
+     Copy-Item .env.example .env
      ```
 
 2. **Run the application from your IDE:**
@@ -103,12 +103,14 @@ The application provides zero-config defaults in `src/main/resources/application
 
 ## Setup & Running in Production Mode (Docker)
 
+Run these commands from inside `deployment/prod/`.
+
 1. **Create the production environment file:**
    ```bash
-   cp deployment/prod/.env.example deployment/prod/.env
+   cp .env.example .env
    ```
 
-2. **Review and update `deployment/prod/.env`:**
+2. **Review and update `.env`:**
    - `PORT=8091` (required)
    - `ALLOWED_ORIGINS` (required — comma-separated, **no spaces after commas**)
    - `IMAGE_TAG=latest`
@@ -116,14 +118,14 @@ The application provides zero-config defaults in `src/main/resources/application
 
 3. **Pull image and start the container:**
    ```bash
-   docker compose -f deployment/prod/docker-compose.yml --env-file deployment/prod/.env pull
-   docker compose -f deployment/prod/docker-compose.yml --env-file deployment/prod/.env up -d
+   docker compose pull
+   docker compose up -d
    ```
 
 4. **Check status, logs, and health:**
    ```bash
-   docker compose -f deployment/prod/docker-compose.yml ps
-   docker compose -f deployment/prod/docker-compose.yml logs -f
+   docker compose ps
+   docker compose logs -f
    curl http://localhost:8091/actuator/health
    ```
    Expected response includes:
@@ -134,27 +136,12 @@ The application provides zero-config defaults in `src/main/resources/application
 5. **Day-2 operations:**
    - Stop the container:
      ```bash
-     docker compose -f deployment/prod/docker-compose.yml down
+     docker compose down
      ```
    - Update to the latest image:
      ```bash
-     docker compose -f deployment/prod/docker-compose.yml --env-file deployment/prod/.env pull && docker compose -f deployment/prod/docker-compose.yml --env-file deployment/prod/.env up -d
+     docker compose pull && docker compose up -d
      ```
-
-## Access API Endpoints Easily
-
-Add explicit routes in `src/main/resources/application.properties` pointing to each downstream service (using `localhost` in dev and Docker DNS container/service names on the shared network in prod):
-
-```properties
-spring.cloud.gateway.server.webmvc.routes[0].id=example-service
-spring.cloud.gateway.server.webmvc.routes[0].uri=http://${EXAMPLE_SERVICE_HOST:localhost}:${EXAMPLE_SERVICE_PORT:8081}
-spring.cloud.gateway.server.webmvc.routes[0].predicates[0]=Path=/example-service/**
-spring.cloud.gateway.server.webmvc.routes[0].filters[0]=StripPrefix=1
-```
-
-Requests sent to `http://localhost:8090/example-service/<path>` are forwarded to the target service at `/<path>`.
-
----
 
 ## Code Quality
 
