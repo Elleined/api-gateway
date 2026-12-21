@@ -25,9 +25,9 @@ ext {
 
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
-	implementation 'com.github.ben-manes.caffeine:caffeine:3.2.3'
+	implementation 'com.github.ben-manes.caffeine:caffeine:3.3.1'
 	implementation 'org.springframework.cloud:spring-cloud-starter-gateway-server-webmvc'
-	errorprone 'com.google.errorprone:error_prone_core:2.53.0'
+	errorprone 'com.google.errorprone:error_prone_core:2.54.0'
 	errorprone 'com.uber.nullaway:nullaway:0.14.4'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
