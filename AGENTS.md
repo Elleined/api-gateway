@@ -15,7 +15,7 @@ Operational instructions for AI coding agents working in `api-gateway`.
 ## Architecture & Conventions
 
 - Single-module Spring Boot app under package `com.elleined.api_gateway`.
-- Entry point: `ApiGatewayApplication` annotated with `@SpringBootApplication` (no Eureka discovery client).
+- Entry point: `ApiGatewayApplication` annotated with `@SpringBootApplication`.
 - Virtual threads are enabled (`spring.threads.virtual.enabled=true`).
 - Routes should be declared explicitly via `spring.cloud.gateway.server.webmvc.routes` (or a `RouterFunction` bean) pointing to env-backed URLs (Docker DNS names in prod, `localhost` defaults in dev).
 - Prefer constructor injection and concise Spring Boot configuration when adding filters, routes, or beans.

@@ -2,7 +2,7 @@
 
 ## Purpose & Scope
 
-`api-gateway` is a lightweight Spring Boot + Spring Cloud Gateway (WebMVC) service that acts as the single public entry point for Elleined microservices. It forwards requests to downstream services using explicit static routes (Docker DNS in production, `localhost` in development) without running a separate Eureka discovery server. It does not implement business logic, persistence, or OpenAPI documentation aggregation.
+`api-gateway` is a lightweight Spring Boot + Spring Cloud Gateway (WebMVC) service that acts as the single public entry point for Elleined microservices. It forwards requests to downstream services using explicit static routes (Docker DNS in production, `localhost` in development). It does not implement business logic, persistence, or OpenAPI documentation aggregation.
 
 ## Core Flows & Endpoints
 
@@ -11,7 +11,7 @@
 
 ## Key Design Decisions
 
-- **No Eureka Dependency:** Docker Compose bridge DNS handles service resolution directly, avoiding an extra discovery JVM container, startup chain, and automatic exposure of internal services.
+- **Static Docker DNS Routing:** Docker Compose bridge DNS handles service resolution directly, avoiding extra infrastructure, startup chains, and automatic exposure of internal services.
 - **Spring Cloud Gateway Server WebMVC + Virtual Threads:** Uses the servlet-based WebMVC gateway paired with `spring.threads.virtual.enabled=true` for simple, high-concurrency forwarding on Java 25.
 - **Zero-Config Local Dev:** `application.properties` uses `${VAR:default}` placeholders so developers can launch `ApiGatewayApplication` directly from an IDE on port `8090` without loading `.env`.
 - **Hardened Production Container:** Production Compose (`deployment/prod/docker-compose.yml`) runs `prod-api-gateway` non-root with a read-only filesystem, dropped Linux capabilities, `no-new-privileges`, `/tmp` tmpfs, resource limits, and rotated JSON logs.
