@@ -2,6 +2,41 @@
 
 A Java 25 Spring Boot API gateway built with Spring Cloud Gateway Server WebMVC. It acts as the single entry point for downstream microservices, routing requests via explicit static routes (Docker DNS or direct URLs) with virtual threads enabled.
 
+## Overview
+
+### What It Does
+
+`api-gateway` sits in front of your microservices as the **single public HTTP entry point**. It receives incoming requests from clients (such as web or mobile frontends), applies centralized CORS rules (`CORSConfig`), and forwards matching requests to the appropriate downstream service.
+
+It also exposes read-only Actuator endpoints (`/actuator/health` and `/actuator/info`) for monitoring and container health checks. It intentionally contains **no business logic, database/persistence layer, or OpenAPI aggregation**.
+
+### Why We Need It
+
+- **Single Entry Point for Clients:** Frontends talk to one base URL instead of tracking separate hosts and ports for every microservice.
+- **Controlled Exposure:** Only explicitly routed paths are reachable from outside; internal services stay private inside the Docker network.
+- **Centralized CORS:** Allowed origins, methods, headers, and credentials are configured once via `ALLOWED_ORIGINS` instead of being duplicated in every service.
+- **Simpler Infrastructure:** Uses explicit static routes backed by Docker Compose bridge DNS (and `localhost` in dev), avoiding the operational overhead of a separate service discovery server.
+
+### How It Works
+
+```text
+Client / Frontend
+       │
+       ▼
+  API Gateway (dev :8090 / prod :8091)
+   ├─ 1. Applies CORS rules (allowed origins, credentials, preflight cache)
+   ├─ 2. Matches request against explicit static routes
+   └─ 3. Forwards request on Java 25 virtual threads (WebMVC gateway)
+       │
+       ├──► Downstream Service A (e.g. http://service-a:port or localhost)
+       └──► Downstream Service B (e.g. http://service-b:port or localhost)
+```
+
+1. **Zero-Config Dev vs. Env-Backed Prod:** Properties in `src/main/resources/application.properties` use `${VAR:default}` placeholders so the gateway runs locally on port `8090` straight from an IDE, while production overrides values through `deployment/prod/.env` on port `8091`.
+2. **Explicit Static Routing:** Downstream services are wired through explicit `spring.cloud.gateway.server.webmvc.routes` rules in `application.properties` (or `RouterFunction` beans) pointing to environment-backed URLs.
+3. **Shared Network in Production:** In Docker, downstream containers must share the `prod-api-gateway-network` (or an external shared network) so the gateway can reach them by container/service name.
+4. **High-Concurrency Forwarding:** Runs Spring Cloud Gateway Server WebMVC with `spring.threads.virtual.enabled=true` to keep forwarding lightweight and straightforward.
+
 ## Tech Stack
 
 - **Runtime:** Java 25 (Eclipse Temurin)
