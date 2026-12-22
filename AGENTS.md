@@ -10,7 +10,6 @@ Operational instructions for AI coding agents working in `api-gateway`.
 - **Build Wrapper:** Gradle 9.9.4
   - Linux/macOS: `./gradlew build --no-daemon`
   - Windows: `.\gradlew.bat build --no-daemon`
-- **Static Analysis:** Error Prone (`5.2.0` plugin, `error_prone_core:2.54.0`) + NullAway (`0.14.4`, `JSpecifyMode=true`) enforced as `ERROR` on main sources (`com.elleined.api_gateway`), disabled on tests; code quality is also tracked via SonarQube Cloud (`Elleined_api-gateway`).
 
 ## Architecture & Conventions
 
@@ -28,13 +27,3 @@ Operational instructions for AI coding agents working in `api-gateway`.
 - **Production Docker hardening:** Keep `deployment/prod/docker-compose.yml` running non-root (`UID`/`GID`), `read_only: true`, `no-new-privileges:true`, `cap_drop: [ALL]`, `tmpfs: [/tmp:size=64m]`, `restart: unless-stopped`, memory/CPU limits, and `json-file` log rotation.
 - **Healthcheck format:** Use `wget -q -O /dev/null http://127.0.0.1:${PORT}/actuator/health` (never `wget --spider` against container names).
 - **Actuator exposure:** Keep only `health,info` exposed and `management.endpoints.access.default=read_only`.
-
-## Testing & Skills
-
-- Test runner: JUnit Platform (`useJUnitPlatform()`). Add unit and Spring Boot integration tests under `src/test/java/com/elleined/api_gateway/`.
-- Do not add empty placeholder overrides (`PORT=`, `LOG_LEVEL=`) in `src/test/resources/application.properties`; rely on defaults in main properties or set explicit test values.
-- Installed project skills in `.agents/skills/`:
-  - `java-springboot`
-  - `spring-boot-testing`
-  - `java-junit`
-  - `springboot-security`
