@@ -6,7 +6,7 @@ Operational instructions for AI coding agents working in `api-gateway`.
 
 - **Language / Runtime:** Java 25 (Eclipse Temurin toolchain in `build.gradle`)
 - **Framework:** Spring Boot 4.2.1, Spring Cloud 2026.0.1 (`spring-cloud-starter-gateway-server-webmvc`)
-- **Other Libraries:** `spring-boot-starter-actuator`, `com.github.ben-manes.caffeine:caffeine:3.3.1`
+- **Other Libraries:** `spring-boot-starter-actuator`
 - **Build Wrapper:** Gradle 9.9.4
   - Linux/macOS: `./gradlew build --no-daemon`
   - Windows: `.\gradlew.bat build --no-daemon`
