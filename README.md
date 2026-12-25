@@ -42,7 +42,7 @@ Client / Frontend
 - **Runtime:** Java 25 (Eclipse Temurin)
 - **Framework:** Spring Boot 4.2.1, Spring Cloud 2026.0.1
 - **Gateway:** Spring Cloud Gateway Server WebMVC
-- **Monitoring & Caching:** Spring Boot Actuator (`health`, `info`), Caffeine 3.3.1
+- **Monitoring:** Spring Boot Actuator (`health`, `info`)
 - **Build Tool:** Gradle Wrapper 9.9.4
 - **Containerization:** Docker & Docker Compose (`eclipse-temurin:25-jdk-alpine`)
 - **CI/CD:** GitHub Actions, Dependabot, Docker Hub, SonarQube Cloud
@@ -59,7 +59,6 @@ Client / Frontend
 
 ```text
 api-gateway/
-├── .agents/skills/                   # Project AI coding skills
 ├── .github/
 │   ├── dependabot.yml                # Weekly Gradle, Actions, and Docker updates
 │   └── workflows/ci.yml              # CI build, test, and Docker Hub publish workflow
@@ -70,12 +69,18 @@ api-gateway/
 │       ├── .env.example              # Prod environment template (copy to .env)
 │       └── docker-compose.yml        # Hardened prod API gateway stack
 ├── src/
-│   └── main/
-│       ├── java/com/elleined/api_gateway/
-│       │   └── ApiGatewayApplication.java
-│       └── resources/
-│           └── application.properties
+│   ├── main/
+│   │   ├── java/com/elleined/api_gateway/
+│   │   │   ├── ApiGatewayApplication.java
+│   │   │   └── CORSConfig.java
+│   │   └── resources/
+│   │       └── application.properties
+│   └── test/
+│       └── java/com/elleined/api_gateway/
+│           ├── ApiGatewayApplicationTests.java
+│           └── CORSConfigTest.java
 ├── build.gradle
+├── gradle.properties
 ├── Dockerfile
 ├── settings.gradle
 ├── AGENTS.md

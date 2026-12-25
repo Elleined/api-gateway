@@ -1,5 +1,7 @@
 package com.elleined.api_gateway;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -11,8 +13,11 @@ public class CORSConfig implements WebMvcConfigurer {
 
     private final String[] allowedOrigins;
 
-    public CORSConfig(@Value("#{'${allowed-origins}'.split(',')}") String[] allowedOrigins) {
-        this.allowedOrigins = allowedOrigins;
+    public CORSConfig(@Value("${allowed-origins:}") List<String> allowedOrigins) {
+        this.allowedOrigins = allowedOrigins.stream()
+                .map(String::trim)
+                .filter(origin -> !origin.isEmpty())
+                .toArray(String[]::new);
     }
 
     @Override
