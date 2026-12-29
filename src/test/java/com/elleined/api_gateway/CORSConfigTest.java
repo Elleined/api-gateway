@@ -32,7 +32,15 @@ class CORSConfigTest {
     void addCorsMappings_multipleOrigins_registersExpectedPolicy() {
         // Arrange
         List<String> origins = List.of("http://localhost:3000", "http://localhost:5173");
-        CORSConfig config = new CORSConfig(origins);
+        List<String> methods = List.of(
+                HttpMethod.GET.name(),
+                HttpMethod.POST.name(),
+                HttpMethod.PUT.name(),
+                HttpMethod.PATCH.name(),
+                HttpMethod.DELETE.name(),
+                HttpMethod.OPTIONS.name()
+        );
+        CORSConfig config = new CORSConfig(origins, methods);
         stubFluentRegistration();
 
         ArgumentCaptor<String[]> originsCaptor = ArgumentCaptor.forClass(String[].class);
@@ -64,10 +72,12 @@ class CORSConfigTest {
     void addCorsMappings_whitespaceAndBlankOrigins_trimsAndFiltersEmpty() {
         // Arrange
         List<String> origins = List.of("  http://localhost:3000 ", "", "   ", "http://localhost:5173\t");
-        CORSConfig config = new CORSConfig(origins);
+        List<String> methods = List.of(" GET ", "", "   ", "POST\t");
+        CORSConfig config = new CORSConfig(origins, methods);
         stubFluentRegistration();
 
         ArgumentCaptor<String[]> originsCaptor = ArgumentCaptor.forClass(String[].class);
+        ArgumentCaptor<String[]> methodsCaptor = ArgumentCaptor.forClass(String[].class);
 
         // Act
         config.addCorsMappings(corsRegistry);
@@ -75,17 +85,21 @@ class CORSConfigTest {
         // Assert
         verify(corsRegistry).addMapping("/**");
         verify(corsRegistration).allowedOrigins(originsCaptor.capture());
+        verify(corsRegistration).allowedMethods(methodsCaptor.capture());
         assertThat(originsCaptor.getValue()).containsExactly("http://localhost:3000", "http://localhost:5173");
+        assertThat(methodsCaptor.getValue()).containsExactly("GET", "POST");
     }
 
     @Test
     void addCorsMappings_emptyOrigins_registersMappingWithoutError() {
         // Arrange
         List<String> origins = List.of();
-        CORSConfig config = new CORSConfig(origins);
+        List<String> methods = List.of();
+        CORSConfig config = new CORSConfig(origins, methods);
         stubFluentRegistration();
 
         ArgumentCaptor<String[]> originsCaptor = ArgumentCaptor.forClass(String[].class);
+        ArgumentCaptor<String[]> methodsCaptor = ArgumentCaptor.forClass(String[].class);
 
         // Act
         config.addCorsMappings(corsRegistry);
@@ -93,7 +107,9 @@ class CORSConfigTest {
         // Assert
         verify(corsRegistry).addMapping("/**");
         verify(corsRegistration).allowedOrigins(originsCaptor.capture());
+        verify(corsRegistration).allowedMethods(methodsCaptor.capture());
         assertThat(originsCaptor.getValue()).isEmpty();
+        assertThat(methodsCaptor.getValue()).isEmpty();
     }
 
     private void stubFluentRegistration() {

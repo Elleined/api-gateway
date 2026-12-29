@@ -16,6 +16,7 @@ services:
       - LOG_LEVEL=${LOG_LEVEL:-INFO}
       - HEALTH_SHOW_DETAILS=${HEALTH_SHOW_DETAILS:-never}
       - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:?ALLOWED_ORIGINS is required}
+      - ALLOWED_METHODS=${ALLOWED_METHODS:?ALLOWED_METHODS is required}
     ports:
       - "${PORT}:${PORT}"
     networks:
