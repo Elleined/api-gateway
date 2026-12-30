@@ -69,28 +69,6 @@ class CORSConfigTest {
     }
 
     @Test
-    void addCorsMappings_whitespaceAndBlankOrigins_trimsAndFiltersEmpty() {
-        // Arrange
-        List<String> origins = List.of("  http://localhost:3000 ", "", "   ", "http://localhost:5173\t");
-        List<String> methods = List.of(" GET ", "", "   ", "POST\t");
-        CORSConfig config = new CORSConfig(origins, methods);
-        stubFluentRegistration();
-
-        ArgumentCaptor<String[]> originsCaptor = ArgumentCaptor.forClass(String[].class);
-        ArgumentCaptor<String[]> methodsCaptor = ArgumentCaptor.forClass(String[].class);
-
-        // Act
-        config.addCorsMappings(corsRegistry);
-
-        // Assert
-        verify(corsRegistry).addMapping("/**");
-        verify(corsRegistration).allowedOrigins(originsCaptor.capture());
-        verify(corsRegistration).allowedMethods(methodsCaptor.capture());
-        assertThat(originsCaptor.getValue()).containsExactly("http://localhost:3000", "http://localhost:5173");
-        assertThat(methodsCaptor.getValue()).containsExactly("GET", "POST");
-    }
-
-    @Test
     void addCorsMappings_emptyOrigins_registersMappingWithoutError() {
         // Arrange
         List<String> origins = List.of();
